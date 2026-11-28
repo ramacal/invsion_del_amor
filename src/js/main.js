@@ -136,6 +136,65 @@
     lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.close(); });
   }
 
+  /* ── Botones "Compartir": en el celular abren el menú nativo; en la compu copian el link ── */
+  const shareButtons = document.querySelectorAll('[data-share]');
+  if (shareButtons.length) {
+    // Aviso para lectores de pantalla y "toast" visual
+    const toast = document.createElement('div');
+    toast.className = 'share-toast';
+    toast.setAttribute('role', 'status');
+    toast.setAttribute('aria-live', 'polite');
+    document.body.appendChild(toast);
+    let toastTimer;
+    const showToast = (msg) => {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
+    };
+
+    const copyText = async (text) => {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (_) {
+        // Alternativa para navegadores sin acceso al portapapeles
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        ta.remove();
+        return ok;
+      }
+    };
+
+    const isTouch = window.matchMedia('(pointer: coarse)').matches;
+
+    shareButtons.forEach(btn => {
+      btn.addEventListener('click', async () => {
+        // Sin data-share-path se comparte la página actual (sin el #ancla)
+        const url = new URL(btn.dataset.sharePath || location.pathname, location.href).href;
+        const data = { title: btn.dataset.shareTitle || document.title, text: btn.dataset.shareText || '', url };
+
+        if (isTouch && navigator.share) {
+          try {
+            await navigator.share(data);
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return; // el usuario cerró el menú
+          }
+        }
+        const ok = await copyText(url);
+        showToast(ok ? '¡Link copiado! Pegalo donde quieras compartirlo' : `Copiá este link: ${url}`);
+      });
+    });
+  }
+
   /* ── Smooth WhatsApp float appearance ── */
   const waFloat = document.getElementById('wa-float');
   if (waFloat) {

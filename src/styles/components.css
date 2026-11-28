@@ -422,6 +422,33 @@
 }
 .page-hero__chips a:hover { background: rgba(200,134,42,0.25); }
 .year-page { padding-top: var(--space-16); }
+
+/* Botones de compartir */
+.share-btn {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  padding: var(--space-3) var(--space-6); border-radius: var(--radius-full);
+  background: var(--gradient-gold); color: var(--color-dark);
+  font-family: inherit; font-weight: var(--fw-semibold); font-size: var(--fs-sm);
+  border: 0; cursor: pointer;
+  box-shadow: 0 4px 20px rgba(200,134,42,0.35);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+.share-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(200,134,42,0.5); }
+.btn[data-share] { display: inline-flex; align-items: center; gap: var(--space-2); font-family: inherit; cursor: pointer; }
+.page-hero__share { margin-top: var(--space-6); }
+.venezuela__share { text-align: center; margin-top: var(--space-6); }
+.year-teaser__cta { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-4); }
+.share-toast {
+  position: fixed; left: 50%; bottom: var(--space-8); z-index: 2000;
+  transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+  max-width: calc(100vw - 2rem);
+  padding: var(--space-3) var(--space-6); border-radius: var(--radius-full);
+  background: var(--color-dark-3); color: var(--color-white);
+  border: 1px solid var(--glass-border-gold); box-shadow: var(--shadow-lg);
+  font-size: var(--fs-sm); text-align: center;
+  transition: opacity var(--transition-base), transform var(--transition-base);
+}
+.share-toast.show { opacity: 1; transform: translate(-50%, 0); }
 .year-page .timeline-block { margin-top: 0; }
 .year-page__back { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-4); margin-top: var(--space-16); }
 .timeline__item[id] { scroll-margin-top: calc(var(--nav-height) + var(--space-4)); }
